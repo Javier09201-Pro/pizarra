@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Pizarra</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  #barra { height: 60px; display: flex; align-items: center; gap: .5rem; padding: 0 1rem; background: #0f172a; color: white; flex-wrap: wrap; }
+  #barra button { padding: .4rem .7rem; cursor: pointer; }
+  #barra button.activa { outline: 2px solid #38bdf8; }
+  #lienzo { display: block; background: white; touch-action: none; }
+  #estado, #conteo, #timer { margin-left: .5rem; font-size: .85rem; opacity: .8; }
+  #participantes { margin-left: auto; font-size: .85rem; }
+</style>
+</head>
+<body>
+<div id="barra">
+  <strong>Pizarra</strong>
+  <button data-herramienta="trazo" class="activa">Lápiz</button>
+  <button data-herramienta="nota">Nota</button>
+  <button data-herramienta="texto">Texto</button>
+  <button data-herramienta="rect">Rectángulo</button>
+  <button data-herramienta="elipse">Elipse</button>
+  <button data-herramienta="flecha">Flecha</button>
+  <button data-herramienta="seleccionar">Seleccionar</button>
+  <button data-herramienta="votar" title="Elegí esta herramienta y hacé clic sobre un objeto para votarlo">Votar</button>
+  <button id="eliminar">Eliminar</button>
+  <button id="iniciar-timer">Iniciar timer (5 min)</button>
+  <button id="pausar-timer">Pausar</button>
+  <button id="reanudar-timer">Reanudar</button>
+  <button id="exportar-png">Exportar PNG</button>
+  <button id="exportar-json">Exportar JSON</button>
+  <span id="timer"></span>
+  <span id="conteo"></span>
+  <span id="estado">conectando...</span>
+  <span id="participantes"></span>
+</div>
+<canvas id="lienzo"></canvas>
+<script src="/client.js"></script>
+</body>
+</html>
